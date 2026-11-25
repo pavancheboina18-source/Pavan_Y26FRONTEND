@@ -1,0 +1,9 @@
+<section id="NETRA">
+        <h2>About NETRA</h2>
+        <p>NETRA shows live campus data in one place. NETRA shows live campus data in one place.
+        NETRA shows live campus data in one place. NETRA shows live campus data in one place.</p>
+        <p>NETRA shows live campus data in one place. NETRA shows live campus data in one place.
+        NETRA shows live campus data in one place. NETRA shows live campus data in one place.</p>
+    </section>
+</body>
+</html>

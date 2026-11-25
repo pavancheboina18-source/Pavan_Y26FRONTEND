@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html>
+<head>
+<style>
+body {
+    display: flex;
+    flex-direction: column;
+    height: 90vh;
+}
+
+.top {
+    height: 25%;
+    background-color: lightblue;
+}
+
+.bottom {
+    height: 75%;
+    display: flex;
+    flex-direction: row;
+    background-color: lightyellow;
+}
+
+.left {
+    width: 30%;
+    background-color: lemonchiffon;
+}
+
+.right {
+    width: 70%;
+    background-color: lightgreen;
+}
+</style>
+</head>
+
+<body>
+
+<h3>BODY - flex-direction: column</h3>
+
+<div class="top">
+    <h3 align="center">Top iframe</h3>
+    <center>25% height</center>
+</div>
+
+<div class="bottom">
+
+    <div class="left">
+        <h3 align="center">Left iframe</h3>
+        <center>30%</center>
+    </div>
+
+    <div class="right">
+        <h3 align="center">Right iframe</h3>
+        <center>70%</center>
+    </div>
+
+</div>
+
+</body>
+</html>
