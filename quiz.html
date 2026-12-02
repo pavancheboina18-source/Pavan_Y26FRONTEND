@@ -1,0 +1,141 @@
+```html
+<!DOCTYPE html>
+<html>
+<head>
+    <title>My Quiz</title>
+    <style>
+        body {
+            font-family: Arial;
+            background-color: lightblue;
+            text-align: center;
+            padding: 50px;
+        }
+
+        .quiz-box {
+            background-color: white;
+            padding: 30px;
+            width: 400px;
+            margin: auto;
+            border-radius: 15px;
+        }
+
+        button {
+            padding: 10px 20px;
+            margin: 10px;
+            cursor: pointer;
+            background-color: blue;
+            color: white;
+            border: none;
+            border-radius: 5px;
+        }
+
+        button:hover {
+            background-color: darkblue;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="quiz-box">
+        <h1>HTML Quiz</h1>
+
+        <h3 id="question">Question appears here</h3>
+
+        <div id="options"></div>
+
+        <button onclick="nextQuestion()">Next</button>
+
+        <h3 id="result"></h3>
+    </div>
+
+    <script>
+        let questions = [
+            {
+                question: "What does HTML stand for?",
+                options: [
+                    "Hyper Text Markup Language",
+                    "High Text Machine Language",
+                    "Hyperlinks Text Mark Language",
+                    "Home Tool Markup Language"
+                ],
+                answer: 0
+            },
+            {
+                question: "Which tag is used for a heading?",
+                options: ["<p>", "<h1>", "<br>", "<img>"],
+                answer: 1
+            },
+            {
+                question: "Which tag creates a paragraph?",
+                options: ["<div>", "<h1>", "<p>", "<body>"],
+                answer: 2
+            },
+            {
+                question: "Which tag is used to insert an image?",
+                options: ["<image>", "<pic>", "<img>", "<src>"],
+                answer: 2
+            },
+            {
+                question: "Which tag creates a hyperlink?",
+                options: ["<link>", "<a>", "<href>", "<url>"],
+                answer: 1
+            }
+        ];
+
+        let currentQuestion = 0;
+        let score = 0;
+        let selected = -1;
+
+        function loadQuestion() {
+            selected = -1;
+
+            document.getElementById("question").innerHTML =
+                questions[currentQuestion].question;
+
+            let optionsHTML = "";
+
+            questions[currentQuestion].options.forEach((option, index) => {
+                optionsHTML += `
+                    <p>
+                        <input type="radio" name="option"
+                        value="${index}" onclick="selected=${index}">
+                        ${option}
+                    </p>
+                `;
+            });
+
+            document.getElementById("options").innerHTML = optionsHTML;
+        }
+
+        function nextQuestion() {
+            if (selected === -1) {
+                alert("Please select an answer!");
+                return;
+            }
+
+            if (selected === questions[currentQuestion].answer) {
+                score++;
+            }
+
+            currentQuestion++;
+
+            if (currentQuestion < questions.length) {
+                loadQuestion();
+            } else {
+                document.getElementById("question").innerHTML =
+                    "Quiz Completed!";
+
+                document.getElementById("options").innerHTML = "";
+
+                document.getElementById("result").innerHTML =
+                    "Your Score: " + score + "/" + questions.length;
+            }
+        }
+
+        loadQuestion();
+    </script>
+
+</body>
+</html>
+```
